@@ -3,16 +3,21 @@
  * @return {boolean}
  */
 var isPalindrome = function(s) {
-    
-    s=s.replace(/[^a-zA-Z0-9]/g,"").toLowerCase()
-    let left = 0 
-    let right = s.length-1
-    while(left<=right){
-        if(s[left]!=s[right]){
+    if(s.length<=1){
+        return true
+    }
+    let str=s.toLowerCase().replace(/[^a-z0-9]/g,'')
+    let left=0
+    let right=str.length-1
+    while(left<right){
+        if(str[left]!=str[right]){
             return false
         }
-        left++
-        right--
+        else{
+            left++
+            right--
+        }
     }
     return true
+   
 }
