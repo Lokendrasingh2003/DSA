@@ -7,12 +7,11 @@
 
 
 var maxProfit = function(prices) {
-    let maxProfit = -Infinity 
-    let min = Infinity 
+    let minPrice = Infinity 
+    let maxPrice = 0 
     for(let i=0;i<prices.length;i++){
-        min = Math.min(min,prices[i])
-        maxProfit = Math.max(maxProfit,prices[i]-min)
+        minPrice = Math.min(minPrice,prices[i])
+        maxPrice = Math.max(maxPrice,prices[i]-minPrice)
     }
-    return maxProfit
-   
+   return maxPrice
 };
