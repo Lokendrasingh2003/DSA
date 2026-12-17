@@ -5,19 +5,18 @@
 
 var majorityElement = function(nums) {
     let element = nums[0]
-    let count = 0
-    for(let i=0;i<nums.length;i++){
-        if(element==nums[i]){
+    let count = 1
+    for(let i=1;i<nums.length;i++){
+        if(nums[i]===element){
             count++
         }
         else{
             count--
         }
         if(count==0){
-            element=nums[i]
-            count++
+            element = nums[i]
+            count=1
         }
-
     }
     return element
    
