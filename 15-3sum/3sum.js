@@ -9,22 +9,22 @@ var threeSum = function(nums) {
         if(i>0 && nums[i]==nums[i-1]) continue
         let left = i+1 
         let right = nums.length-1 
-        let target = 0
+        let total = 0 
         while(left<right){
-            target = nums[i]+nums[left]+nums[right]
-            if(target==0){
-                result.push([nums[i],nums[left],nums[right]])
-                left++
+            total = nums[left]+nums[right]+nums[i]
+            if(total>0){
                 right--
-                while(left<right && nums[left]==nums[left-1]){
-                    left++
-                }
             }
-            else if(target>0){
-                right--
+            else if(total<0){
+                left++
             }
             else{
-                left++
+                  result.push([nums[left],nums[right],nums[i]])
+                  left++
+                  right--
+                  while(nums[left]==nums[left-1] && left<right){
+                    left++
+                  }
             }
         }
     }
